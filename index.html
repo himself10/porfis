@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Universo Para Ti</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0a0f24, #1a1f3d);
+  color: #fff;
+}
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  text-align: center;
+  padding: 20px;
+}
+h1 {
+  font-size: 2.8rem;
+  color: #e13b4f;
+}
+h2 {
+  font-size: 1.8rem;
+  color: #ffffffcc;
+  margin-bottom: 20px;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+.day {
+  background: #14213d;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.day:hover {
+  transform: translateY(-4px);
+}
+.mensaje-dia {
+  font-size: 1.35rem;
+  margin: 25px 0;
+  min-height: 70px;
+  color: #e0e0e0;
+  line-height: 1.5;
+}
+button {
+  margin-top: 28px;
+  padding: 12px 30px;
+  border-radius: 10px;
+  border: none;
+  background: #e13b4f;
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+}
+button:hover {
+  background: #c83244;
+}
+@media (max-width: 600px) {
+  h1 {font-size: 2.2rem;}
+  h2 {font-size: 1.4rem;}
+  .day {font-size: 1rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🌌 Nuestro Universo Especial</h1>
+  <h2>Descubre lo que significa cada día para mí</h2>
+
+  <!-- Timeline -->
+  <div class="timeline" id="timeline"></div>
+
+  <!-- Mensaje del día -->
+  <div class="mensaje-dia" id="mensaje-dia">🔹 Haz clic en un día para ver su mensaje.</div>
+
+  <!-- GIF embebido de Giphy -->
+  <div style="margin-top:20px; width:320px; margin-left:auto; margin-right:auto;">
+    <iframe 
+      src="https://giphy.com/embed/JGNmo9nBmmy8U" 
+      width="320" height="240" frameBorder="0" 
+      class="giphy-embed" allowFullScreen>
+    </iframe>
+  </div>
+
+  <!-- Botón de procesar todo -->
+  <button onclick="procesarTodo()">Procesar todo el mes 💙</button>
+
+  <!-- Audio de fondo -->
+  <audio id="audio" autoplay loop>
+    <source src="lo-que-pide.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+  <button onclick="toggleAudio()">🔊 Reproducir / Pausar Música</button>
+</div>
+
+<script>
+// Mensajes de cada día
+const mensajes=[
+  "Día 1: Lo que siento por ti no cabe en palabras 💙",
+  "Día 2: Recordé aquella canción de Myke Towers... *Lo Que Pide* 🎶",
+  "Día 3: No dejo de pensar en tu sonrisa.",
+  "Día 4: Cada día contigo sería un sueño.",
+  "Día 5: Tu voz en mi mente, mi paz en el corazón.",
+  "Día 6: Hoy pienso en ti más de lo habitual.",
+  "Día 7: A tu lado todo tiene sentido.",
+  "Día 8: Este proyecto lo hice con todo mi corazón.",
+  "Día 9: Cada letra me recuerda a ti.",
+  "Día 10: Tu sonrisa es mi melodía favorita.",
+  "Día 11: Siempre te daré lo que pidas 💞",
+  "Día 12: Cuando escucho música, pienso en nosotros.",
+  "Día 13: Gracias por existir.",
+  "Día 14: Eres mi pensamiento feliz.",
+  "Día 15: Cada día me enamoro un poco más.",
+  "Día 16: Contigo todo suena mejor.",
+  "Día 17: No hay día que no te valore.",
+  "Día 18: Eres luz incluso en mis días grises.",
+  "Día 19: Te elijo cada día sin dudar.",
+  "Día 20: La música es mejor contigo.",
+  "Día 21: Todo el mes ha sido pensando en ti.",
+  "Día 22: Eres mi melodía favorita.",
+  "Día 23: Quiero que sepas cuánto te quiero.",
+  "Día 24: Me haces sentir vivo.",
+  "Día 25: Gracias por cada momento juntos.",
+  "Día 26: Eres mi inspiración.",
+  "Día 27: A tu lado no existe el tiempo.",
+  "Día 28: Siento cariño en cada detalle.",
+  "Día 29: Todo este proyecto fue para ti.",
+  "Día 30: 💍 ¿Quieres ser mi novia?"
+];
+
+// Crear timeline
+const timeline=document.getElementById("timeline");
+mensajes.forEach((msg,index)=>{
+  const div=document.createElement("div");
+  div.className="day";
+  div.textContent=index+1;
+  div.onclick=()=>mostrarMensaje(index);
+  timeline.appendChild(div);
+});
+
+// Mostrar mensaje
+function mostrarMensaje(index){
+  document.getElementById("mensaje-dia").textContent=mensajes[index];
+}
+
+// Procesar todo
+function procesarTodo(){
+  let i=0;
+  const md=document.getElementById("mensaje-dia");
+  function next(){
+    if(i<mensajes.length){
+      md.textContent=mensajes[i++];
+      setTimeout(next,400);
+    } else {
+      md.textContent="💙 Todo el mes procesado con amor 💙";
+    }
+  }
+  next();
+}
+
+// Audio toggle
+function toggleAudio(){
+  const audio=document.getElementById("audio");
+  audio.paused ? audio.play() : audio.pause();
+}
+</script>
+
+</body>
+</html>
